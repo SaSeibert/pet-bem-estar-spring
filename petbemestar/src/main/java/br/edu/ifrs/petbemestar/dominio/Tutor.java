@@ -25,12 +25,11 @@ public class Tutor {
 	@NotBlank(message = "campo obrigatorio")
 	private String email;
 	
-	@NotBlank(message = "campo obrigatorio")
-	
 	@JsonIgnore
 	@OneToMany(mappedBy = "tutor")
 	private List<Pet> pets = new ArrayList<Pet>();
 	
+	@NotBlank(message = "campo obrigatorio")
 	private String telefone;
 	
 	public Tutor() {}
