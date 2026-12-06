@@ -91,19 +91,28 @@ public class AtendimentoDAOJPA implements AtendimentoDAO{
 
     @Override
     public List<Atendimento> listarPorData(LocalDate data) {
+
+        LocalDateTime inicio = data.atStartOfDay();
+        LocalDateTime fim = data.atTime(23, 59, 59);
         
         return em.createQuery("SELECT a FROM Atendimento a WHERE CAST(a.dataHora AS date) = :data ORDER BY a.dataHora ASC", Atendimento.class)
-                 .setParameter("data", data)
-                 .getResultList();
+                .setParameter("inicio", inicio)
+                .setParameter("fim", fim)
+                .getResultList();
     }
     
     @Override
     public Double somarFaturamentoDia(LocalDate data) {
+
+        LocalDateTime inicio = data.atStartOfDay();
+        LocalDateTime fim = data.atTime(23, 59, 59);
+
         return em.createQuery(
                 "SELECT COALESCE(SUM(a.valor), 0.0) FROM Atendimento a " +
-                "WHERE CAST(a.dataHora AS date) = :data " +
+                "WHERE a.dataHora BETWEEN :inicio AND :fim " +
                 "AND a.situacao = 'REALIZADO'", Double.class)
-                .setParameter("data", data)
+                .setParameter("inicio", inicio)
+                .setParameter("fim", fim)
                 .getSingleResult();
     }
 

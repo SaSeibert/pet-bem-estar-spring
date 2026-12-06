@@ -53,4 +53,12 @@ public class PetDAOJPA implements PetDAO {
 		return em.createQuery("Select p From Pet p WHERE p.tutor.id = :idTutor", Pet.class).setParameter("idTutor", idTutor).getResultList();
 	}
 
+	@Override
+	public boolean verifAtendimento(Long idPet) {
+	    Long total = em.createQuery("SELECT COUNT(a) FROM Atendimento a WHERE a.pet.id = :idPet", Long.class)
+	                   .setParameter("idPet", idPet)
+	                   .getSingleResult();
+	    return total > 0;
+	}
+
 }
