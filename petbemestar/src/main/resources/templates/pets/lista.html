@@ -35,7 +35,9 @@
             </tr>
             <tr th:each="p : ${pets}">
                 <td th:text="${p.id}">00</td>
-                <td th:text="${p.nome}">Nome_pet</td>
+                <td th:text="${p.nome}">
+                    <a th:href="@{/link pro historico de antendimentos do respectivo pet)}" th:text="${pet.nome}"></a>
+                </td>
                 <td th:text="${p.especie}">Especie</td>
                 <td th:text="${p.tamanho}">Tam</td>
                 <td>
