@@ -50,7 +50,7 @@ public class PetDAOJPA implements PetDAO {
 	
 	@Override
 	public List<Pet> buscarPorTutor(Long idTutor){
-		return em.createQuery("Select p From Pet p WHERE p.tutor.id = :idTutor", Pet.class).setParameter("idTutor", idTutor).getResultList();
+		return em.createQuery("Select p From Pet p WHERE p.tutor.id = :idTutor ORDER BY p.nome", Pet.class).setParameter("idTutor", idTutor).getResultList();
 	}
 
 	@Override

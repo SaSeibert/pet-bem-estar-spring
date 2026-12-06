@@ -36,7 +36,7 @@
             <tr th:each="tutor : ${tutores}">
                 <td th:text="${tutor.id}">Id</td>
                 <td>
-                    <a th:href="@{/paginas/tutores/{id}(id=${tutor.id})}" th:text="${tutor.nome}"></a>
+                    <a th:href="@{/paginas/tutores/{id}/pets(id=${tutor.id})}" th:text="${tutor.nome}"></a>
                 </td>
                 <td th:text="${tutor.email}">Email</td>
                 <td th:text="${tutor.telefone}">Telefone</td>

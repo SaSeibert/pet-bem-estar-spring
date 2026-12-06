@@ -11,6 +11,7 @@
 
     <form th:action="@{/paginas/pets/editar}" th:object="${pet}" method="post">
         <input type="hidden" th:field="*{id}">
+        <input type="hidden" name="tutorOrigemId" th:value="${tutorOrigemId}">
         
         <div th:if="${erro}" style="color: red; margin-bottom: 15px; font-weight: bold; text-align: center;" th:text="${erro}"></div>
         
@@ -46,7 +47,7 @@
         </p>
 
         <button type="submit">Salvar</button>
-        <a th:href="@{/paginas/pets}">Cancelar</a>
+        <a th:href="@{/paginas/tutores/{id}/pets(id=${tutorOrigemId})}">Cancelar</a>
     </form>
 </body>
 </html>

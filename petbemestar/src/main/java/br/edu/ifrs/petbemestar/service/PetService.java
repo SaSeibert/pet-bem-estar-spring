@@ -44,6 +44,9 @@ public class PetService {
 	}
 	
 	public void remover(Long id) {
+		if (petdao.verifAtendimento(id)) {
+	        throw new RegraDeNegocioException("Nao é permitido remover pets com atendimentos no cadastro.");
+	    }
 		petdao.remover(id);
 	}
 	

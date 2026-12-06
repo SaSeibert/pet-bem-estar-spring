@@ -13,5 +13,6 @@ public interface PetDAO {
 	void atualizar(Pet pet);
 	void remover(Long id);
 	List<Pet> buscarPorTutor(Long id);
+	boolean verifAtendimento(Long idPet);
 
 }

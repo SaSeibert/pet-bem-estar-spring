@@ -7,9 +7,9 @@
 </head>
 <body>
 	<div th:replace="~{fragments/cabecalho :: cabecalho}"></div>
-    <h1>Cadastrar Novo pet</h1>
+    <h1 th:text="'Cadastrar novo pet para ' + ${tutor.nome}">Cadastrar Novo pet</h1>
 
-    <form th:action="@{/paginas/pets/novo}" th:object="${pet}" method="post">
+    <form th:action="@{/paginas/tutores/{id}/pets/novo(id=${tutor.id})}" th:object="${pet}" method="post">
 		<div th:if="${erro}" style="color: red; margin-bottom: 15px; font-weight: bold; text-align: center;" th:text="${erro}"></div>
         
         <p>
@@ -20,11 +20,8 @@
 
         <p>
             <label>Tutor</label>
-            <select th:field="*{tutor.id}">
-                <option value="">Selecione um tutor :</option>
-                <option th:each="t : ${tutores}" th:value="${t.id}" th:text="${t.nome}"></option>
-            </select>
-            <span th:errors="*{tutor}" style="color:red"></span>
+            <input type="hidden" th:field="*{tutor.id}">
+            <input type="text" th:value="${tutor.nome}" disabled>
         </p>
 
         <p>
@@ -44,7 +41,7 @@
         </p>
 
         <button type="submit">Salvar</button>
-        <a th:href="@{/paginas/pets}">Cancelar</a>
+        <a th:href="@{/paginas/tutores/{id}/pets(id=${tutor.id})}">Cancelar</a>
     </form>
 </body>
 </html>
