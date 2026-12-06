@@ -15,10 +15,12 @@ public class PetService {
 	
 	private final PetDAO petdao;
 	private final TutorDAO tutordao;
-	
-	public PetService(TutorDAO tutordao, PetDAO petdao) {
+	private final FotoService fotoService;
+
+	public PetService(TutorDAO tutordao, PetDAO petdao, FotoService fotoService) {
 		this.tutordao = tutordao;
 		this.petdao = petdao;
+		this.fotoService = fotoService;
 	}
 	
 	public List<Pet> listarTodos(){
@@ -47,6 +49,8 @@ public class PetService {
 		if (petdao.verifAtendimento(id)) {
 	        throw new RegraDeNegocioException("Nao é permitido remover pets com atendimentos no cadastro.");
 	    }
+		// As fotos do mural sao apagadas junto com o pet (registros e arquivos)
+		fotoService.removerPorPet(id);
 		petdao.remover(id);
 	}
 	

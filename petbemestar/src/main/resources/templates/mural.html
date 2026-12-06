@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mural da Fofura</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <div th:replace="~{fragments/cabecalho :: cabecalho}"></div>
+
+    <div th:if="${mensagem}" class="alerta-sucesso">
+        <span th:text="${mensagem}"></span>
+    </div>
+
+    <div th:if="${erro}" class="alerta-erro">
+        <span th:text="${erro}"></span>
+    </div>
+
+    <h1>Mural da Fofura</h1>
+
+    <!-- enctype multipart e obrigatorio para o arquivo chegar ao servidor -->
+    <form th:action="@{/paginas/mural}" method="post" enctype="multipart/form-data" class="form-upload">
+        <p>
+            <label>Foto</label>
+            <input type="file" name="arquivo" accept="image/jpeg,image/png,image/webp,image/gif" required>
+        </p>
+
+        <p>
+            <label>Pet</label>
+            <select name="petId" required>
+                <option value="">Selecione um pet...</option>
+                <option th:each="p : ${pets}" th:value="${p.id}" th:text="${p.nome} + ' (' + ${p.tutor.nome} + ')'"
+                        th:selected="${petId != null and petId == p.id}"></option>
+            </select>
+        </p>
+
+        <p>
+            <label>Descrição</label>
+            <input type="text" name="descricao" maxlength="100" required
+                   placeholder="Ex: primeira consulta do Thor" th:value="${descricao}">
+        </p>
+
+        <button type="submit">Enviar foto</button>
+    </form>
+
+    <p th:if="${#lists.isEmpty(fotos)}" style="margin-top: 20px;">Nenhuma foto no mural ainda. Que tal enviar a primeira?</p>
+
+    <div class="mural-grade">
+        <div class="foto-card" th:each="f : ${fotos}">
+            <img th:src="@{/uploads/{arquivo}(arquivo=${f.nomeArquivo})}" th:alt="${f.descricao}">
+            <div class="foto-info">
+                <p class="foto-descricao" th:text="${f.descricao}">Descrição</p>
+                <p class="foto-pet">
+                    <a th:href="@{/paginas/atendimentos/historico/{id}(id=${f.pet.id})}" th:text="${f.pet.nome}">Pet</a>
+                    <span th:text="'· ' + ${#temporals.format(f.dataEnvio, 'dd/MM/yyyy')}"></span>
+                </p>
+                <form th:action="@{/paginas/mural/{id}/remover(id=${f.id})}" method="post">
+                    <button type="submit" class="btn-remover" onclick="return confirm('Remover esta foto do mural?');">Remover</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
