@@ -161,7 +161,7 @@ label {
 }
 
 
-input[type="text"], input[type="email"], input[type="password"], input[type="number"], select {
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="datetime-local"], select {
     width: 100%;
     padding: 12px 15px;
     border: 1.5px solid #e2e8f0;

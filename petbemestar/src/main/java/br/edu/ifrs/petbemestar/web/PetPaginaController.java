@@ -8,29 +8,31 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import br.edu.ifrs.petbemestar.dao.PetDAO;
-import br.edu.ifrs.petbemestar.dao.TutorDAO;
 import br.edu.ifrs.petbemestar.dominio.Especie;
 import br.edu.ifrs.petbemestar.dominio.Pet;
 import br.edu.ifrs.petbemestar.dominio.Tamanho;
 import br.edu.ifrs.petbemestar.dominio.Tutor;
+import br.edu.ifrs.petbemestar.service.PetService;
+import br.edu.ifrs.petbemestar.service.RegraDeNegocioException;
+import br.edu.ifrs.petbemestar.service.TutorService;
 import jakarta.validation.Valid;
 
 @Controller
 public class PetPaginaController {
 
-	private final PetDAO petDAO;
-	private final TutorDAO tutorDAO;
+	private final PetService petService;
+	private final TutorService tutorService;
 
 
-	public PetPaginaController(PetDAO petDAO, TutorDAO tutorDAO) {
-		this.petDAO = petDAO;
-		this.tutorDAO = tutorDAO;
+	public PetPaginaController(PetService petService, TutorService tutorService) {
+		this.petService = petService;
+		this.tutorService = tutorService;
 	}
 
 	private void adicionarListasNoModel(Model model) {
-		model.addAttribute("tutores", tutorDAO.listarTodos());
+		model.addAttribute("tutores", tutorService.listarTodos());
 		model.addAttribute("especies", Especie.values());
 		model.addAttribute("tamanhos", Tamanho.values());
 	}
@@ -47,18 +49,18 @@ public class PetPaginaController {
 
 	@GetMapping("/paginas/tutores/{tutorId}/pets")
 	public String listarPorTutor(@PathVariable Long tutorId, Model model) {
-		Tutor tutor = tutorDAO.buscarPorId(tutorId);
+		Tutor tutor = tutorService.buscarPorId(tutorId);
 		if (tutor == null) {
 			return "redirect:/paginas/tutores";
 		}
 		model.addAttribute("tutor", tutor);
-		model.addAttribute("pets", petDAO.buscarPorTutor(tutorId));
+		model.addAttribute("pets", petService.buscarPorTutor(tutorId));
 		return "pets/lista";
 	}
 
 	@GetMapping("/paginas/tutores/{tutorId}/pets/novo")
 	public String formulario(@PathVariable Long tutorId, Model model) {
-		Tutor tutor = tutorDAO.buscarPorId(tutorId);
+		Tutor tutor = tutorService.buscarPorId(tutorId);
 		if (tutor == null) {
 			return "redirect:/paginas/tutores";
 		}
@@ -72,7 +74,7 @@ public class PetPaginaController {
 
 	@PostMapping("/paginas/tutores/{tutorId}/pets/novo")
 	public String cadastrar(@PathVariable Long tutorId, @Valid @ModelAttribute Pet pet, BindingResult resultado, Model model) {
-		Tutor tutor = tutorDAO.buscarPorId(tutorId);
+		Tutor tutor = tutorService.buscarPorId(tutorId);
 		if (tutor == null) {
 			return "redirect:/paginas/tutores";
 		}
@@ -81,14 +83,21 @@ public class PetPaginaController {
 			adicionarListasNoModel(model);
 			return "pets/formulario";
 		}
-		pet.setTutor(tutor);
-		petDAO.salvar(pet);
-		return redirectListaDoTutor(tutorId);
+		try {
+			pet.setTutor(tutor);
+			petService.salvar(pet);
+			return redirectListaDoTutor(tutorId);
+		} catch (RegraDeNegocioException e) {
+			model.addAttribute("erro", e.getMessage());
+			model.addAttribute("tutor", tutor);
+			adicionarListasNoModel(model);
+			return "pets/formulario";
+		}
 	}
 
 	@GetMapping("/paginas/pets/{id}/editar")
 	public String edicao(@PathVariable Long id, Model model) {
-		Pet pet = petDAO.buscarPorId(id);
+		Pet pet = petService.buscarPorId(id);
 		if (pet == null) {
 			return "redirect:/paginas/tutores";
 		}
@@ -99,25 +108,39 @@ public class PetPaginaController {
 	}
 
 	@PostMapping("/paginas/pets/editar")
-	public String atualizar(@Valid @ModelAttribute Pet pet, BindingResult resultado,
-			@RequestParam Long tutorOrigemId, Model model) {
+	public String atualizar(@Valid @ModelAttribute Pet pet, BindingResult resultado, @RequestParam Long tutorOrigemId, Model model) {
 		if(resultado.hasErrors()) {
 			model.addAttribute("tutorOrigemId", tutorOrigemId);
 			adicionarListasNoModel(model);
 			return "pets/edicao";
 		}
-		petDAO.atualizar(pet);
-		return redirectListaDoTutor(pet.getTutor().getId());
+		
+		try {
+            petService.atualizar(pet);
+            return redirectListaDoTutor(pet.getTutor().getId());
+        } catch (RegraDeNegocioException e) {
+            model.addAttribute("erro", e.getMessage());
+            model.addAttribute("tutorOrigemId", tutorOrigemId);
+            adicionarListasNoModel(model);
+            return "pets/edicao";
+        }
 	}
 
 	@PostMapping("/paginas/pets/{id}/remover")
-	public String remover(@PathVariable Long id) {
-		Pet pet = petDAO.buscarPorId(id);
+	public String remover(@PathVariable Long id, RedirectAttributes atributos) {
+		// Busca o pet ANTES de remover: depois da remocao ele nao existe mais
+		Pet pet = petService.buscarPorId(id);
 		if (pet == null) {
 			return "redirect:/paginas/tutores";
 		}
 		Long tutorId = pet.getTutor().getId();
-		petDAO.remover(id);
+
+		try {
+			petService.remover(id);
+			atributos.addFlashAttribute("mensagem", "Pet removido!");
+		} catch(RegraDeNegocioException e){
+			atributos.addFlashAttribute("erro", e.getMessage());
+		}
 		return redirectListaDoTutor(tutorId);
 	}
 

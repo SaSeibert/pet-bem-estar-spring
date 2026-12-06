@@ -2,6 +2,8 @@ package br.edu.ifrs.petbemestar.dominio;
 
 import java.time.LocalDateTime;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -29,6 +31,7 @@ public class Atendimento {
 	private TipoAtendimento tipoAtendimento;
 
 	@NotNull(message = "Informe a data e hora")
+	@DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
 	private LocalDateTime dataHora;
 
 	@NotNull(message = "Informe o valor")

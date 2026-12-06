@@ -95,7 +95,7 @@ public class AtendimentoDAOJPA implements AtendimentoDAO{
         LocalDateTime inicio = data.atStartOfDay();
         LocalDateTime fim = data.atTime(23, 59, 59);
         
-        return em.createQuery("SELECT a FROM Atendimento a WHERE CAST(a.dataHora AS date) = :data ORDER BY a.dataHora ASC", Atendimento.class)
+        return em.createQuery("SELECT a FROM Atendimento a WHERE a.dataHora BETWEEN :inicio AND :fim ORDER BY a.dataHora ASC", Atendimento.class)
                 .setParameter("inicio", inicio)
                 .setParameter("fim", fim)
                 .getResultList();

@@ -2,9 +2,12 @@ package br.edu.ifrs.petbemestar.service;
 
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
 import br.edu.ifrs.petbemestar.dao.TutorDAO;
 import br.edu.ifrs.petbemestar.dominio.Tutor;
 
+@Service
 public class TutorService {
 	
 	private final TutorDAO tutordao;

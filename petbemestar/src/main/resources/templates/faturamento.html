@@ -13,7 +13,7 @@
 
    
     <div style="text-align: center; margin-bottom: 20px;">
-        <form th:action="@{/faturamento}" method="get" style="display: inline-flex; gap: 10px; background-color: var(--branco); padding: 15px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); align-items: center;">
+        <form th:action="@{/paginas/faturamento}" method="get" style="display: inline-flex; gap: 10px; background-color: var(--branco); padding: 15px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); align-items: center;">
             
             <label for="mes" style="margin: 0; font-weight: bold;">Mês:</label>
             <select name="mes" id="mes" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
@@ -42,7 +42,7 @@
         <p style="color: var(--laranja); font-weight: 700; font-size: 1.2rem;" 
            th:text="'Referente ao mês ' + ${mes} + ' de ' + ${ano}">Mês/Ano</p>
            
-        <a th:href="@{/}" class="btn-novo" style="margin-top: 20px;">Voltar para a Agenda</a>
+        <a th:href="@{/paginas/atendimentos}" class="btn-novo" style="margin-top: 20px;">Voltar para a Agenda</a>
     </div>
 
 </body>

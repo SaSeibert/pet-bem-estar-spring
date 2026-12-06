@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Agenda</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <div th:replace="~{fragments/cabecalho :: cabecalho}"></div>
+
+    <div th:if="${mensagem}" class="alerta-sucesso">
+        <span th:text="${mensagem}"></span>
+    </div>
+
+    <div th:if="${erro}" class="alerta-erro">
+        <span th:text="${erro}"></span>
+    </div>
+
+    <h1>Agenda de Atendimentos</h1>
+
+    <a th:href="@{/paginas/atendimentos/novo}" class="btn-novo" style="margin-bottom: 20px;">Marcar Novo Atendimento</a>
+    <br><br>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Data e hora</th>
+                <th>Tipo</th>
+                <th>Situação</th>
+                <th>Pet</th>
+                <th>Tutor</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:if="${#lists.isEmpty(atendimentos)}">
+                <td colspan="6" style="text-align: center;">Nenhum atendimento cadastrado</td>
+            </tr>
+            <tr th:each="a : ${atendimentos}">
+                <td th:text="${#temporals.format(a.dataHora, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</td>
+                <td th:text="${a.tipoAtendimento}">Tipo</td>
+                <td th:text="${a.situacao}">Situacao</td>
+                <td>
+                    <a th:href="@{/paginas/atendimentos/historico/{id}(id=${a.pet.id})}" th:text="${a.pet.nome}">Pet</a>
+                </td>
+                <td>
+                    <a th:href="@{/paginas/tutores/{id}/pets(id=${a.pet.tutor.id})}" th:text="${a.pet.tutor.nome}">Tutor</a>
+                </td>
+                <td>
+                    <a th:href="@{/paginas/atendimentos/{id}/editar(id=${a.id})}">Editar</a>
+                    <form th:action="@{/paginas/atendimentos/{id}/remover(id=${a.id})}" method="post" style="display:inline">
+                        <button type="submit" class="btn-remover" onclick="return confirm('Tem certeza que deseja remover este atendimento?');">Remover</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
