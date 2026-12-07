@@ -351,3 +351,24 @@ input[type="file"] {
     margin: 6px 0 0 0;
     width: auto;
 }
+
+
+/* --- BOTAO EDITAR (mesmo formato do Remover, em verde) --- */
+td a.btn-editar {
+    display: inline-block;
+    background-color: #e0f2ee;
+    color: var(--verde);
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-right: 6px;
+    transition: all 0.3s ease;
+}
+
+td a.btn-editar:hover {
+    background-color: var(--verde);
+    color: var(--branco);
+    text-decoration: none;
+}

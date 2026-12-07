@@ -48,7 +48,7 @@
                     <a th:href="@{/paginas/tutores/{id}/pets(id=${a.pet.tutor.id})}" th:text="${a.pet.tutor.nome}">Tutor</a>
                 </td>
                 <td>
-                    <a th:href="@{/paginas/atendimentos/{id}/editar(id=${a.id})}">Editar</a>
+                    <a th:href="@{/paginas/atendimentos/{id}/editar(id=${a.id})}" class="btn-editar">Editar</a>
                     <form th:action="@{/paginas/atendimentos/{id}/remover(id=${a.id})}" method="post" style="display:inline">
                         <button type="submit" class="btn-remover" onclick="return confirm('Tem certeza que deseja remover este atendimento?');">Remover</button>
                     </form>

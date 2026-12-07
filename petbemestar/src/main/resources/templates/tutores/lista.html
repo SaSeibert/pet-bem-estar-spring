@@ -41,7 +41,7 @@
                 <td th:text="${tutor.email}">Email</td>
                 <td th:text="${tutor.telefone}">Telefone</td>
                 <td>
-                    <a th:href="@{/paginas/tutores/{id}/editar(id=${tutor.id})}">Editar</a>
+                    <a th:href="@{/paginas/tutores/{id}/editar(id=${tutor.id})}" class="btn-editar">Editar</a>
                     <form th:action="@{/paginas/tutores/{id}/remover(id=${tutor.id})}" method="post" style="display:inline">
                         <button type="submit" class="btn-remover" onclick="return confirm('Tem certeza que deseja remover este tutor?');">Remover</button>
                     </form>
